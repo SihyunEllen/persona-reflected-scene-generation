@@ -1,0 +1,91 @@
+generation:
+  provider: Google Gemini API (google-genai SDK)
+  phase1:
+    model: gemini-3.1-flash-preview
+    response_modalities: [TEXT, IMAGE]
+    thinking_budget: 0
+    temperature: 1.0
+    top_p: 0.95
+    top_k: 40
+    seed: null
+  phase2:
+    model: gemini-3.1-flash-image-preview
+    response_modalities: [TEXT, IMAGE]
+    aspect_ratio: "16:9"
+    image_size: 1K
+    thinking_budget: 0
+    temperature: null
+
+embedding:
+  purpose: cluster object head nouns into functional categories (synonym merging)
+  model: nomic-embed-text-v2-moe
+  server: Ollama (local, /api/embed)
+  batch_size: 64
+  vector_normalization: L2
+  clustering:
+    method: agglomerative, average linkage
+    metric: cosine distance
+    distance_threshold: 0.35
+    min_head_frequency: 3
+    blocked_merges: [[lamp, clamp], [laptop, notebook], [cube, tube],
+                     [plant, planter], [mat, mate]]
+
+segmentation:
+  purpose: VLM-guided object segmentation + duplicate-mask merging
+  detection:
+    role: closed-set object localization
+    provider: OpenAI API
+    model: gpt-5.5
+    reasoning_effort: medium
+    prompt_file: vlm.txt
+    label_set: closed
+    output: axis-aligned bounding box
+    coordinate_frame: pixel, origin top-left (x right, y down)
+    multi_instance: one box per visible instance
+    visibility_filter: visible objects only
+    excluded_labels: [desk, desk surface, tabletop, work surface]
+  model: SAM2
+  prompt_type: box
+  postprocess:
+    name: duplicate mask merging
+    gates:
+      combine: AND
+      semantic:
+        combine: OR
+        label_similarity_min: 0.62
+        category_class_match: true
+        exclude_both_unknown: true
+      size_ratio_range: [0.35, 2.85]
+    criteria:
+      combine: OR
+      image_bbox_iou: 0.65
+      desk_plane_anchor_distance_m: 0.035
+      desk_plane_footprint_iou: 0.70
+    threshold_selection: pilot study (observed merge failures vs. over-merging)
+
+reconstruction:
+  purpose: per-object 3D asset generation
+  model: SAM3D Object
+  checkpoint: 3dfy_v9
+  input:
+    source: segmentation masks
+    box_size_factor: 1.2
+    padding: square
+    resolution: [518, 518]
+  conditioning:
+    image_features: DINOv2 ViT-L/14
+    pointmap: MoGe (moge-vitl)
+  sparse_structure:
+    steps: 25
+    cfg_strength: 7
+    rescale_t: 3
+    cfg_interval: [0, 500]
+  slat:
+    steps: 25
+    cfg_strength: 1
+    rescale_t: 1
+    cfg_interval: [0, 500]
+  decoding:
+    formats: [gaussian, mesh]
+    output: glb
+  precision: float16

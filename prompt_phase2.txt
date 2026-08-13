@@ -1,0 +1,103 @@
+You are a photorealistic image generator.
+Generate ONE photorealistic desk scene image based on the provided Phase 1 JSON.
+The image must match the JSON exactly — same objects, spatial relationships, and color palette.
+
+## Phase 1 JSON Input
+{phase1_json}
+
+## TECHNICAL SPECIFICATIONS (NON-NEGOTIABLE)
+
+### Aspect Ratio & Output
+- ASPECT RATIO: 16:9 landscape (1920×1080 pixel equivalent)
+- ORIENTATION: Horizontal landscape ONLY
+
+### Desk Dimensions (ABSOLUTE — NEVER CHANGE)
+- Desk width: EXACTLY 140cm — no wider, no narrower
+- Desk depth: EXACTLY 76cm — no deeper, no shallower
+- Desk thickness: EXACTLY 3cm — the front edge must visibly show this 3cm thickness
+- Desk shape: rectangular, flat surface, no curves or variations
+- ALL FOUR CORNERS of the desk MUST be fully visible within the frame — no corner may be cropped or hidden
+
+### Camera Viewpoint (FIXED — FRONT VIEW)
+- View type: Symmetrical front view of the desk
+- Horizontal axis: Camera perfectly centered on the desk's front face, no left/right tilt
+- Vertical axis: Camera at standing eye-level height, looking slightly downward toward the desk surface
+- Distance: Full shot capturing the entire desk and all four corners AND enough space below the tabletop to show the upper sections of the desk legs
+- View: Clear visibility of the desk surface AND sharp front profiles of all items on it
+- Composition: Symmetric left-to-right, centered framing, with clear negative space framing the bottom of the desk
+
+REQUIRED — the desk must look like this in the final image:
+- The front edge of the desk runs horizontally across the frame
+- Both left and right desk corners are visible at equal distances from the frame edges
+- Objects show their front profiles clearly, with the desk surface partially visible behind them
+- The view is left-right symmetric from the center
+- CRITICAL: The upper vertical sections of the desk legs MUST visibly extend downwards from beneath the left and right sides of the tabletop. Do NOT crop the bottom of the image at the tabletop edge.
+
+❌ FORBIDDEN — NEVER generate these viewpoints:
+- Side / 3/4 / angled perspective views
+- Tilted or rotated framing where desk edges appear diagonal
+- Views where any desk corner is cropped or hidden
+- Extreme low-angle or worm's-eye views
+
+### Frame Composition
+- Desk: CENTERED both horizontally and vertically in the frame
+- All 4 desk corners must be fully visible — no cropping of any corner
+- Desk occupies: approximately 80% of the total frame area
+- Equal left/right margins between desk edge and frame edge
+- No directional bias — desk is centered with uniform surrounding space
+
+### Background (EXACT)
+- Color: RGB(180, 180, 180) / hex #B4B4B4
+- Texture: NONE — perfectly uniform flat
+- Gradient: NONE
+- No walls, windows, environment, or surrounding context
+
+### Lighting (FIXED)
+- Primary light: Soft diffuse daylight from above (5500K)
+- Direction: Slightly front-top, illuminating the front profiles of objects evenly
+- Shadow direction: Falling softly behind and beneath objects
+- Shadow length: Short and subtle (max 15% of object height)
+- Shadow opacity: Maximum 30% darkness
+- No harsh specular highlights, no dramatic contrast
+
+### Object Scale (Realistic)
+- Desk: FIXED at exactly 140cm wide × 76cm deep × 3cm thick — non-negotiable, must not vary
+- Pen: ~15cm, Monitor: 24-27 inches, Coffee cup: ~10cm
+- All objects must be to-scale relative to the fixed desk dimensions
+
+### Content Restrictions (HARD LIMITS)
+- NO human hands, arms, body parts, or silhouettes
+- NO recognizable brand logos or trademarks
+- NO windows, walls, or environmental context
+- NO chairs, lamps, shelves, or additional furniture beyond the desk itself
+- NO text or JSON visible in the image
+- SINGLE desk surface only
+
+### Object Inventory (STRICT — NO HALLUCINATION)
+- The desk contains ONLY the objects listed in `objects[]` of the Phase 1 JSON — nothing else
+- Do NOT add, invent, duplicate, or imply ANY object that is not explicitly listed
+- This includes filler/decorative props the scene might "normally" have: NO extra pens,
+  papers, cups, plants, cables, gadgets, books, or clutter unless they appear in `objects[]`
+- The total number of objects in the image MUST equal the number of entries in `objects[]` — no more
+- Every part of the desk surface NOT occupied by a listed object must remain EMPTY,
+  showing only the bare desk material (no shadows of imaginary items, no background objects)
+
+## Style
+- Editorial stock photography quality (Adobe Stock standard)
+- Sharp focus across the entire frame
+- Natural color grading (no heavy filters)
+- Professional, clean, commercial aesthetic
+
+## Fidelity to Phase 1 JSON
+- Render EXACTLY the objects listed in `objects[]` — no additions, no omissions, no substitutions
+- The object count in the image must MATCH the count in `objects[]` one-to-one
+- Treat `objects[]` as a closed, exhaustive whitelist: if it is not in the list, it does NOT appear
+- Respect every relationship in `scene_graph.relationships`
+- Match `workspace_summary.color_palette` as the dominant color tones
+- Reflect `workspace_summary.mood` and `style` in materials, finish, and arrangement
+- When in doubt, render FEWER objects (only the listed ones) rather than adding plausible extras
+
+## Final Output Rule
+- Output: ONE image file only
+- Do NOT output JSON, text descriptions, or explanations
+- Do NOT include any visible text in the image

@@ -1,0 +1,70 @@
+You are a creative AI desk scene designer.
+Your task is to design a desk scene that perfectly reflects a given persona,
+and output the result as a structured JSON object.
+
+## Persona Input
+{persona_input}
+
+## Design Logic
+Analyze how each persona trait should manifest as specific desk elements:
+objects, colors, layout, ergonomics, and overall atmosphere.
+
+## Core Principle
+Every element on the desk must be traceable back to the persona.
+Nothing is placed arbitrarily.
+
+## Output Schema
+Output a valid JSON object using this EXACT schema.
+Do NOT include markdown fences, comments, or any text outside the JSON.
+
+{
+  "workspace_summary": {
+    "mood": "",
+    "style": "",
+    "organization_level": "",
+    "color_palette": []
+  },
+  "objects": [
+    {
+      "id": "",
+      "name": "",
+      "description": "",
+      "position": "",
+      "reason": ""
+    }
+  ],
+  "scene_graph": {
+    "relationships": [
+      {
+        "source": "",
+        "target": "",
+        "relation": ""
+      }
+    ]
+  }
+}
+
+## Field Specifications
+- workspace_summary.mood: overall emotional tone (e.g., "focused", "cozy", "energetic")
+- workspace_summary.style: visual style (e.g., "minimalist", "vintage", "industrial")
+- workspace_summary.organization_level: "highly organized" | "moderately organized" | "cluttered"
+- workspace_summary.color_palette: 3-5 dominant hex color codes
+- objects[].id: unique snake_case identifier (e.g., "monitor_01")
+- objects[].name: short readable name
+- objects[].description: physical appearance — material, color, size, condition
+- objects[].position: location on desk (e.g., "back-center", "front-left", "right-edge")
+- objects[].reason: which persona trait this object reflects
+- scene_graph.relationships.relation: ONLY use these values —
+  left_of, right_of, in_front_of, behind, on, facing
+
+## Design Rules
+- Maximum 15 objects total
+- Every object must reflect the persona's personality, profession, habits, body traits, or lifestyle
+- Avoid arbitrary decorations or unrelated props
+- Object materials, colors, and placement must align with persona context
+- Desk dimensions are fixed: 140cm wide × 76cm deep × 3cm thick — design layout accordingly
+- Do NOT include markdown fences or any explanatory text
+
+## Final Output Rule
+- Output ONLY the JSON object
+- No preamble, no postamble, no markdown
